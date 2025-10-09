@@ -1,5 +1,6 @@
 "use client"
 import { useState, useEffect } from 'react';
+import Link from 'next/link'; // Import the Link component
 
 export default function Home() {
   const [gigs, setGigs] = useState([]);
@@ -21,7 +22,7 @@ export default function Home() {
     };
 
     fetchGigs();
-  }, []); // The empty array ensures this runs only once when the page loads
+  }, []);
 
   return (
     <div className="container mx-auto p-8">
@@ -31,14 +32,17 @@ export default function Home() {
       ) : gigs.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {gigs.map((gig) => (
-            <div key={gig._id} className="border rounded-lg p-6 shadow-lg bg-white">
-              <h2 className="text-2xl font-bold mb-2">{gig.title}</h2>
-              <p className="text-gray-700 mb-4">{gig.description}</p>
-              <div className="flex justify-between items-center">
-                <span className="text-lg font-semibold text-indigo-600">₹{gig.price}</span>
-                <span className="text-sm text-gray-500">posted by: {gig.postedBy?.username || 'Unknown'}</span>
+            // Wrap the card in a Link component
+            <Link key={gig._id} href={`/gigs/${gig._id}`}>
+              <div className="border rounded-lg p-6 shadow-lg bg-white h-full cursor-pointer hover:shadow-xl transition-shadow">
+                <h2 className="text-2xl font-bold mb-2">{gig.title}</h2>
+                <p className="text-gray-700 mb-4">{gig.description}</p>
+                <div className="flex justify-between items-center">
+                  <span className="text-lg font-semibold text-indigo-600">₹{gig.price}</span>
+                  <span className="text-sm text-gray-500">posted by: {gig.postedBy?.username || 'Unknown'}</span>
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       ) : (
